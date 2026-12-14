@@ -1,0 +1,72 @@
+name: Transcribe Panopto Folders
+
+on:
+  schedule:
+    # 00:00 UTC on Tuesdays (2) and Fridays (5) = 02:00 AM IST (UTC+2) / 03:00 AM IDT (UTC+3) (Monday & Thursday nights)
+    - cron: "0 0 * * 2,5"
+  workflow_dispatch:
+
+concurrency:
+  group: panopto-transcribe
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Write Panopto cookies
+        env:
+          PANOPTO_COOKIES: ${{ secrets.PANOPTO_COOKIES }}
+        run: |
+          if [ -z "$PANOPTO_COOKIES" ]; then
+            echo "::error::PANOPTO_COOKIES secret is empty. Run login_and_sync.py locally first."
+            exit 1
+          fi
+          printf '%s\n' "$PANOPTO_COOKIES" > cookies.txt
+
+      - name: Check folders and transcribe new lectures
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VOCAB_FILE: "vocab.txt"
+          MAX_ITEMS_PER_RUN: "5"
+          REQUEST_DELAY_SECONDS: "10"
+          TRANSCRIPTION_MODE: "smart"
+          # Set to "he-IL" for strict Hebrew, or leave empty for automatic Hebrew/English code-switching
+          LANGUAGE_CODES: ""
+        run: python scripts/transcribe_panopto.py
+
+      - name: Clean up cookies
+        if: always()
+        run: rm -f cookies.txt
+
+      - name: Commit and push transcripts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add transcripts/ state.json
+          if git diff --cached --quiet; then
+            echo "No new transcripts to commit."
+          else
+            git commit -m "Add Panopto transcripts"
+            git push
+          fi
