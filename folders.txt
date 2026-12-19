@@ -1,3 +1,4 @@
 # Add one Panopto folder URL per line. Lines starting with # are ignored.
 # Example:
 # https://your-university.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+https://huji.cloud.panopto.eu/Panopto/Pages/Sessions/List.aspx#folderID=%22356e5c8b-65c2-4631-8c64-b46d0098027c%22
