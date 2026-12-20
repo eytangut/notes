@@ -53,20 +53,11 @@ jobs:
           TRANSCRIPTION_MODE: "smart"
           # Set to "he-IL" for strict Hebrew, or leave empty for automatic Hebrew/English code-switching
           LANGUAGE_CODES: ""
-        run: python scripts/transcribe_panopto.py
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python scripts/transcribe_panopto.py --git-checkpoints
 
       - name: Clean up cookies
         if: always()
         run: rm -f cookies.txt
-
-      - name: Commit and push transcripts
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add transcripts/ state.json
-          if git diff --cached --quiet; then
-            echo "No new transcripts to commit."
-          else
-            git commit -m "Add Panopto transcripts"
-            git push
-          fi

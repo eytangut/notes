@@ -3,9 +3,10 @@
 Checks watched Panopto folders for new sessions using yt-dlp + session cookies,
 downloads audio for unseen items, transcribes them with Gemini Transcribe 1
 (gemini-transcribe-1) using custom vocabulary, rate-limit pacing, and retries,
-and writes Markdown transcripts + state.json for git commit.
+and writes Markdown transcripts and state.json with optional Git checkpoints.
 """
 
+import argparse
 import json
 import os
 import re
@@ -64,6 +65,16 @@ def load_state() -> dict:
 
 def save_state(state: dict) -> None:
     STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def checkpoint_to_git(transcript_file: Path) -> None:
+    paths = [str(transcript_file), str(STATE_FILE)]
+    subprocess.run(["git", "--literal-pathspecs", "add", "--", *paths], check=True)
+    subprocess.run(
+        ["git", "--literal-pathspecs", "commit", "--only", "-m", "Save Panopto transcript", "--", *paths],
+        check=True,
+    )
+    subprocess.run(["git", "push"], check=True)
 
 
 def list_folder_items(folder_url: str) -> list[dict]:
@@ -185,7 +196,7 @@ def transcribe_with_retries(
                 pass
 
 
-def main() -> None:
+def main(*, git_checkpoints: bool = False) -> None:
     if not os.environ.get("GEMINI_API_KEY"):
         print("Error: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         sys.exit(1)
@@ -278,9 +289,18 @@ def main() -> None:
             save_state(state)
             print(f"  Saved: {out_file}")
 
+            if git_checkpoints:
+                checkpoint_to_git(out_file)
+
             if idx < len(batch) - 1 and REQUEST_DELAY_SECONDS > 0:
                 time.sleep(REQUEST_DELAY_SECONDS)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--git-checkpoints",
+        action="store_true",
+        help="Commit and push the transcript and resume state after each successful lecture.",
+    )
+    main(git_checkpoints=parser.parse_args().git_checkpoints)
