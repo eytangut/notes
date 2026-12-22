@@ -9,24 +9,33 @@
 #let Id = math.op("Id")
 #let cb = $cal(B)$
 
-#let ai(title: "השלמה (AI)", body) = showybox(
+#let ai(title: "השלמה (AI)", body) = block(
+  width: 100%,
   breakable: true,
-  frame: (
-    border-color: rgb("#6b4c9a"),
-    title-color: rgb("#efeaf7"),
-    body-color: rgb("#faf8fd"),
-    thickness: 1.2pt,
-    dash: "solid",
-    radius: 4pt,
-  ),
-  title-style: (
-    color: rgb("#4a2d75"),
-    weight: "bold",
-    align: right,
-  ),
-  title: title,
-  body,
-)
+  above: 1em,
+  below: 1em,
+  stroke: 1.2pt + rgb("#6b4c9a"),
+  radius: 4pt,
+  fill: rgb("#faf8fd"),
+  clip: true,
+)[
+  #block(
+    width: 100%,
+    sticky: true,
+    fill: rgb("#efeaf7"),
+    stroke: (bottom: 1pt + rgb("#6b4c9a")),
+    inset: (x: 10pt, y: 6pt),
+  )[
+    #set align(right)
+    #text(fill: rgb("#4a2d75"), weight: "bold")[#title]
+  ]
+  #block(
+    width: 100%,
+    breakable: true,
+    inset: (x: 10pt, y: 8pt),
+    body,
+  )
+]
 
 #show: setup
 
