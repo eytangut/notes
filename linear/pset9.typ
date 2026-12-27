@@ -179,6 +179,13 @@ _(<=3)
 #problem[
     יהיו $U,V,W$ מ"ו נ"ס כך ש - $dim(U) <= dim(W)$, $T: V -> W$ ה"ל על. הוכיחו כי קיימת $S: U -> V$ כך ש - $T compose S$ חח"ע.
 ]
+#solution[
+    אנחנו יודעים ש:
+    $ dim(U) = dim(ker(T compose S)) + dim(Im(T compose S)) $
+    אבל, בגלל שאנחנו יודעים ש $T$ על, אנחנו יודעים ש: $ Im(T compose S) = Im(T) = W $. כלומר:
+    $ dim(U) = dim(ker(T compose S)) + dim(W) $
+    בגלל שאין דבר כזה מימד שלילי, ובגלל ש - $dim(U) <= dim(W)$, זה אומר ש $dim(ker(T compose S)) = 0$, כלומר $ker(T compose S) = {0_U}$, כלומר (מטענה שראינו בשיעור) $T compose S$ חח"ע.
+]
 
 == שאלה 8
 #problem[
