@@ -198,7 +198,7 @@ _(<=3)
     $ dim(U) = dim({0_U}) + dim(Im(T compose S)) $
     כלומר:
     $ dim(U) = dim(Im(T compose S)) = dim(Im(T)) $
-    אבל, אנחנו יודעים ש $Im(T) subset.eq W$, לכן $dim(Im(T)) <= dim(W)$. מצד שני, $ dim(Im(T)) = dim(U) >= dim(W) $. לכן, $dim(T compose S) dim(Im(T)) = dim(W)$. לכן (לפי טענה שראינו בשיעור), $T compose S$ חח"ע
+    אבל, אנחנו יודעים ש $Im(T) subset.eq W$, לכן $dim(Im(T)) <= dim(W)$. מצד שני, $ dim(Im(T)) = dim(U) >= dim(W) $. לכן, $dim(T compose S) dim(Im(T)) = dim(W)$. לכן (לפי טענה שראינו בשיעור), $T compose S$ על.
 ]
 == שאלה 9
 #problem[
