@@ -191,7 +191,15 @@ _(<=3)
 #problem[
     יהיו $U,V,W$ מ"ו נ"ס מעל שדה $FF$ כך ש - $dim(U) >= dim(W)$, ותהי $S: U -> V$ ה"ל חח"ע. הוכיחו כי קיימת ה"ל $T: V -> W$ כך ש - $T compose S$ היא על.
 ]
-
+#solution[
+    הפתרון מאוד דומה לפתרון של השאלה הקודמת. אנחנו יודעים ש:
+    $ dim(U) = dim(ker(T compose S)) + dim(Im(T compose S)) $
+    אבל בגלל ש - $S$ חח"ע, $ker(S) = ker(T compose S) = {0_U}$. כלומר:
+    $ dim(U) = dim({0_U}) + dim(Im(T compose S)) $
+    כלומר:
+    $ dim(U) = dim(Im(T compose S)) = dim(Im(T)) $
+    אבל, אנחנו יודעים ש $Im(T) subset.eq W$, לכן $dim(Im(T)) <= dim(W)$. מצד שני, $ dim(Im(T)) = dim(U) >= dim(W) $. לכן, $dim(T compose S) dim(Im(T)) = dim(W)$. לכן (לפי טענה שראינו בשיעור), $T compose S$ חח"ע
+]
 == שאלה 9
 #problem[
     יהיו $U,V,W$ מ"ו נ"ס מעל שדה $FF$, ותהיינה $S: V -> W$ ו - $R: U -> W$ ה"ל על. הוכיחו שקיימת ה"ל על $T: U -> V$ כך ש - $R = S compose T$ אמ"מ $dim(ker(R)) >= dim(ker(S))$.
