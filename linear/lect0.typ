@@ -77,7 +77,7 @@
 #pagebreak()
 
 
-= מערכות משוואות ליניאריות &lt;chapter-1&gt;
+= מערכות משוואות ליניאריות <chapter-1>
 == פתיחה
 מה זה בכלל אלגברה ליניארית?
 
@@ -159,7 +159,7 @@
   + האיבר המוביל בכל שורה (אם הוא קיים) שווה ל - 1.
   + כל מספר *בעמודה* של איבר מוביל של שורה כלשהי (חוץ ממנו בעצמו) שווה ל - 0.
   + אם בשורה כלשהי יש איבר מוביל, אז בשורה שמעליה גם יש איבר מוביל והוא נמצא בצד שמאל (כלומר בעל ערך נמוך יותר באינדקס השני שלו) מהאיבר המוביל של השורה המקורית.
-] &lt;reduced-ranked-matrix-definition&gt;
+] <reduced-ranked-matrix-definition>
 לפתרונות של מערכות משוואות ליניאריות, שהייצוג שלהם כמטריצה מורחבת הוא מדורג מצומצם, יותר קל לנו למצוא הצגה פרמטרית.
 #example[
 
@@ -198,7 +198,7 @@
 ספציפית, אם בכל עמודה של המטריצה (הלא-מורחבת) יש איבר מוביל, אז לממ"ל יש פתרון יחיד. אחרת לממ"ל יהיו אינסוף פתרונות.
 #corollary[][
   אם נתונה ממ"ל כך שהמטריצה המורחבת שלה היא מדורגת מצומצמת, ובנוסף מספר המשוואות של המערכת קטן ממספר הנעלמים, אז קבוצת הפתרונות של הממ"ל היא ריקה או אינסופית.
-] &lt;corollary-infinite-or-empty-solutions&gt;
+] <corollary-infinite-or-empty-solutions>
 #proof[
   אם יש איבר מוביל בעמודה הימנית של המטריצה, אז לממ"ל אין פתרונות. אחרת, מספר האיברים המוכלים במטריצה קטן או שווה למספר השורות, אשר קטן ממש ממספר הנעלמים. לכן יש עמודה במטריצה הלא-מורחבת של המערכת ללא איבר מוביל, ומכאן לממ"ל יש אינסוף פתרונות.
 ]
@@ -219,7 +219,7 @@
     + אם $epsilon = quote R_j -> R_j + c R_i quote$, אז הפש"א ההופכית היא $epsilon^(-1) = quote R_j -> R_j - c R_i quote$.
     + אם $epsilon = quote R_i <-> R_j quote$, אז הפש"א ההופכית היא $epsilon^(-1) = epsilon = quote R_i <-> R_j quote$.
   ]
-] &lt;elementary-row-operation-inverse-property&gt;
+] <elementary-row-operation-inverse-property>
 
 #definition[מטריצות שקולות שורה][
   תהיינה $A,B$ מטריצות בעלות $m$ שורות ו - $n$ עמודות. אומרים כי $B$ שקולת שורה ל - $A$ כאשר ניתן לקבל את $B$ מ - $A$ ע"י ביצוע סדרה של פש"א.
@@ -249,7 +249,7 @@
       הוכיחו את הטענה גם עבור הסוג הנותר של פש"א.
     ]
   ]
-] &lt;proposition-same-solutions-equivalent-matrices&gt;
+] <proposition-same-solutions-equivalent-matrices>
 
 #proposition[][כל מטריצה היא שקולת שורה למטריצה מדורגת מצומצמת כלשהי.
     #proof[
@@ -450,25 +450,25 @@
 #definition[שדה][
   קבוצה $F$, ושתי פעולות בינאריות על הקבוצה (נקרא להן חיבור וכפל, ונסמן אותן בעזרת $+$, $dot$), ייקראו *שדה*, כאשר מתקיימות האקסיומות הבאות:
   #braced("אקסיומות \n חיבוריות", [
-    #axiom[קומוטטיביות][$ forall a, b in F: a+ b = b + a $] &lt;A1&gt;
-    #axiom[אסוציאטיביות][$ forall a,b,c in F: a + (b + c) = (a+b)+c $] &lt;A2&gt;
-    #axiom[קיום זהות][$ exists 0_F in F forall a in F: a+ 0_F = a $] &lt;A3&gt;
-    #axiom[קיום הופכי][$ forall a in F exists -a in F: a + (-a) = 0_F $] &lt;A4&gt;
+    #axiom[קומוטטיביות][$ forall a, b in F: a+ b = b + a $] <A1>
+    #axiom[אסוציאטיביות][$ forall a,b,c in F: a + (b + c) = (a+b)+c $] <A2>
+    #axiom[קיום זהות][$ exists 0_F in F forall a in F: a+ 0_F = a $] <A3>
+    #axiom[קיום הופכי][$ forall a in F exists -a in F: a + (-a) = 0_F $] <A4>
   ])
   #braced("אקסיומות \n כפליות", [
-    #axiom[קומוטטיביות][$ forall a,b in F: a dot b = b dot a $] &lt;M1&gt;
+    #axiom[קומוטטיביות][$ forall a,b in F: a dot b = b dot a $] <M1>
     #axiom[אסוציאטיביות][$
       forall a,b,c in F: a dot (b dot c) = (a dot b) dot c
-    $] &lt;M2&gt;
-    #axiom[קיום זהות][$ exists 1_F in F forall a in F: a dot 1_F = a $] &lt;M3&gt;
+    $] <M2>
+    #axiom[קיום זהות][$ exists 1_F in F forall a in F: a dot 1_F = a $] <M3>
     #axiom[קיום הופכי][$
       forall a != 0_F in F exists a^(-1) in F: a dot a^(-1) = 1_F
-    $] &lt;M4&gt;
+    $] <M4>
   ])
   #braced("אקסיומה \n דיסטריביוטיבית", [
     #axiom[דיסטריביוטיביות][$
       forall a,b,c in F: a dot(b + c) = a dot b + a dot c
-    $] &lt;D1&gt;
+    $] <D1>
   ])
 
 ]
@@ -493,7 +493,7 @@
       z limits(=)_(#text(size: 0.7em)[@A3]) z+0 limits(=)_(#text(size: 0.7em)[@A1]) 0 + z limits(=)_(#text(size: 0.7em)[נתון]) 0
     $
   ]
-] &lt;fields-property-1&gt;
+] <fields-property-1>
 #property[][
   אם $a,b in F$ כך ש - $a + b = 0$, אז $b = -a$.
   #proof[
@@ -501,7 +501,7 @@
       b bcs(#[@A3]) b + 0 bcs(#[@A1]) 0 + b bcs(#[@A4]) (a + (- a)) + b bcs(#[@A1]) ((-a) + a) + b bcs(#[@A2]) - a + (a + b) \ bcs("נתון") (-a) + 0 bcs(#[@A3]) -a
     $
   ]
-] &lt;fields-property-2&gt;
+] <fields-property-2>
 #property[][
   אם $a in F$ כך ש - $a + a = a$, אז $a = 0$.
   #proof[
@@ -510,7 +510,7 @@
     $
   ]
   אם $a in F$ כך ש - $a + a = 0$, אז $a$ לא בהכרח שווה ל - 0. לדוגמא: $a = 1, F = ZZ_2$.
-] &lt;fields-property-3&gt;
+] <fields-property-3>
 #property[][
   $a dot 0 = 0$,
   לכל $a in F$.
@@ -518,7 +518,7 @@
     $ a dot 0 + a dot 0 bcs(#[@D1]) a (0 + 0) bcs(#[@A3]) a dot 0 $
     אז לפי @fields-property-3 מתקיים $a dot 0 = 0$.
   ]
-] &lt;fields-property-4&gt;
+] <fields-property-4>
 #property[][
   $a dot (-1) = -a$
   לכל $a in F$.
@@ -528,19 +528,19 @@
     $
     אז לפי @fields-property-2 מתקיים $a dot (-1) = -a$.
   ]
-] &lt;fields-property-5&gt;
+] <fields-property-5>
 #property[][
   אם $e in F$ כך ש - $a dot e = a$ לכל $a in F$, אז $e = 1$.
   #proof[
     דומה להוכחה של @fields-property-1.
   ]
-] &lt;fields-property-6&gt;
+] <fields-property-6>
 #property[][
   אם $a,b in F$ כך ש - $a dot b = 1$, אז $b = a^(-1)$.
   #proof[
     דומה להוכחה של @fields-property-2.
   ]
-] &lt;fields-property-7&gt;
+] <fields-property-7>
 #property[][
   אם $a,b in F$ כך ש - $a dot b = 0$, אז $a = 0$ או $b = 0$.
   #proof[
@@ -549,7 +549,7 @@
       a bcs(#[@M3]) a dot 1 bcs(#[@M4]) a (b dot b^(-1)) bcs(#[@M2]) (a dot b) b^(-1) bcs("נתון") 0 dot b^(-1) bcs(#[@M1]) b^(-1) dot 0 bcs(#[@fields-property-4]) 0
     $
   ]
-] &lt;fields-property-8&gt;
+] <fields-property-8>
 #informal[
   כל מה שלמדנו בפרק הראשון של הקורס (@chapter-1) יהיה תקף כאשר מחליפים את $RR$ בשדה כלשהו, חוץ מדבר אחד: בטענות בהן מדובר ב - "אינסוף פתרונות", צריך להחליף את הטענה הזו בטענה (החלשה יותר) לגבי "יותר מפתרון אחד".
 ]
@@ -558,29 +558,29 @@
   ב - $V$ מוגדר חיבור ($+$) אשר לכל $u,v in V$ מתאים  $u+v in V$, וכפל בסקלר מ - $F$, אשר לכל $v in V$ ולכל $c in F$ מתאים $c v in V$ אשר מקיימים את האקסיומות הבאות:
   #axiom[
     $u + v = v + u$ לכל $u,v in V$.
-  ] &lt;vector-space-axiom-1&gt;
+  ] <vector-space-axiom-1>
   #axiom[
     $(u + v) + w = u + (v + w)$ לכל $u,v,w in V$.
-  ] &lt;vector-space-axiom-2&gt;
+  ] <vector-space-axiom-2>
   #axiom[
     קיים $0_V in V$ כך ש - $u + 0_V = u$ לכל $u in V$.
-  ] &lt;vector-space-axiom-3&gt;
+  ] <vector-space-axiom-3>
   #axiom[
     לכל $u in V$ קיים $-u in V$ כך ש - $u + (-u) = 0_V$.
-  ] &lt;vector-space-axiom-4&gt;
+  ] <vector-space-axiom-4>
   #axiom[
     $c (d u) = (c d) u$,
     לכל $u in V$, $c, d in F$.
-  ] &lt;vector-space-axiom-5&gt;
+  ] <vector-space-axiom-5>
   #axiom[
     $1_F u = u$, לכל $u in V$.
-  ] &lt;vector-space-axiom-6&gt;
+  ] <vector-space-axiom-6>
   #axiom[
     $c (u + v) = c u + c v$, לכל $u, v in V$, $c in F$.
-  ] &lt;vector-space-axiom-7&gt;
+  ] <vector-space-axiom-7>
   #axiom[
     $(c + d) u = c u+ d u$, לכל $u in V$, $c,d in F$.
-  ] &lt;vector-space-axiom-8&gt;
+  ] <vector-space-axiom-8>
 ]
 #notation[
   לאיברים במרחב וקטורי, נקרא *וקטור*. לאיברים בשדה, נקרא *סקלר*.
@@ -682,13 +682,13 @@
   אם מתקיימות התכונות הבאות #footnote[כלומר, כאשר מתקיים *באמצעות החיבור והמכפלה בסקלר שהוגדרו על $V$*, לא עבור פעולה חדשה כלשהי.]:
   #property[][
     $0_V in u$
-  ] &lt;subspace-property-1&gt;
+  ] <subspace-property-1>
   #property[סגירות ביחס לחיבור][
     לכל $u,v in U$ מתקיים $u+v in U$.
-  ] &lt;subspace-property-2&gt;
+  ] <subspace-property-2>
   #property[סגירות ביחס למכפלה בסקלר][
     לכל $c in F$, $u in U$, מתקיים $c u in U$.
-  ] &lt;subspace-property-3&gt;
+  ] <subspace-property-3>
 ]
 #property[
   אם $U$ הוא תת-מרחב של מ"ו $V$, אז $U$ בעצמו מ"ו מעל אותו השדה.
@@ -1094,7 +1094,7 @@
     #proof[
         בזכות @subspace-property-3 מתקיים $c_1 v_1, doh, c_n v_n in U$, ובזכות @subspace-property-2 מתקיים $c_1 v_1 + doh + c_n v_n in U$.
     ]
-] &lt;subspace-prop-linear-combination&gt;
+] <subspace-prop-linear-combination>
 == פרוש
 #definition[
     יהי $V$ מ"ו מעל $F$, $emptyset != S subset.eq V$. הפרוש של $S$ מוגדר ע"י:
@@ -1116,13 +1116,13 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
     #proof[
  יהי $v in S$. עבור $c = 1$ נקבל $v = 1v = c v in "Span" S$.
     ]
-] &lt;span-property-1&gt;
+] <span-property-1>
 #property[תכונה עיקרית של פרוש][
     יהי $V$ מ"ו מעל $F$, $S subset.eq V$. יהי $U$ תת-מרחב של $V$ כך ש - $S subset.eq U$. אז $"Span" S subset.eq U$. 
     #proof[
         יהי $u in "Span" S$. קיימים $n in NN$, $c_1, doh, c_n in F$, $v_1, doh, v_n in S$, כך ש - $u = c_1 v_1 + doh + c_n v_n$. מאחר ש - $S subset.eq U$ מתקיים $v_1, doh, v_n in U$. אז לפי @subspace-prop-linear-combination מתקיים $u = c_1 v_1 + doh + c_n v_n in U$.
     ]
-] &lt;span-property-2&gt;
+] <span-property-2>
 #informal[
     אם נסתכל על הפרוש כעל קבוצת נקודות, הוא פשוט המרחב הרב-ממדי שנוצר מכל הווקטורים בתת-המרחב ההווקטורי.
     #todo[
@@ -1216,7 +1216,7 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
   #theorem[אפיון שקול 1 — צירוף ליניארי לא טריוויאלי של האפס][
     הסדרה $(v_1, doh, v_n)$ ת"ל אמ"ם קיימים סקלרים $c_1, doh, c_n in F$, *לא כולם אפס*, כך ש -
     $ c_1 v_1 + c_2 v_2 + doh + c_n v_n = 0_V. $
-  ] &lt;ld-equiv-1&gt;
+  ] <ld-equiv-1>
   #proof[
     *$arrow.double.r$:* נניח שהסדרה ת"ל. אז קיים $i in [n]$ כך ש - $v_i = sum_(j != i) d_j v_j$ עבור $d_j in F$. נעביר אגף ונקבל:
     $ sum_(j != i) d_j v_j + (-1) dot v_i = 0_V. $
@@ -1233,7 +1233,7 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
     הסדרה $(v_1, doh, v_n)$ ת"ל אמ"ם קיים אינדקס $i in [n]$ כך ש -
     $ v_i in Span(v_1, doh, v_(i-1)). $
     (עבור $i = 1$, הכוונה ל - $v_1 in Span(emptyset) = {0_V}$.)
-  ] &lt;ld-equiv-2&gt;
+  ] <ld-equiv-2>
   #proof[
     *$arrow.double.l$:* אם $v_i in Span(v_1, doh, v_(i-1))$, אז בפרט $v_i in Span(v_1, doh, v_(i-1), v_(i+1), doh, v_n)$, ולכן הסדרה ת"ל.
 
@@ -1341,7 +1341,7 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
 == משפט מרכזי
 #theorem[
     יהי $V$ מ"ו מעל $F$. יהיו $(w_1, ..., w_n), (v_1, ..., v_m)$ שתי סדרות של וקטורים מ - $V$ כך ש - $w_j in Span(v_1, ..., v_m)$ לכל $j in [n]$. אם $m<n$, אז $(w_1, ..., w_n)$ ת"ל. 
-] &lt;central-theorem&gt;
+] <central-theorem>
 
 #proof[
     לכל $j in [n]$ קיימים $a_(1,j), ..., a_(m,j)$ כך ש - $w_j = a_(1,j)v_1 + ... + a_(m,j)v_m$. נגדיר:
@@ -1407,14 +1407,14 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
     יהי $V$ מ"ו נ"ס מעל $F$ כך ש - $dim V = m$. תהי $(v_1, ..., v_n)$ סדרה של וקטורים מ - $V$. אז:
     + אם $n>m$, אז $(v_1, ..., v_n)$ ת"ל.
     + אם $m>n$, אז $(v_1, ..., v_n)$ אינה פורשת.
-] &lt;prop1-2610&gt;
+] <prop1-2610>
 #proof[
     + קיים בסיס $(u_1, ..., u_m)$ של $V$. לכן  לכל $j in [n]$ מתקיים כי $v_j in V = Span(u_1, ..., u_m)$. אז לפי @central-theorem, $(v_1, ..., v_n)$ ת"ל.
     + קיים בסיס $(u_1, ..., u_m)$ של $V$. נניח בשלילה כי $(v_1, ..., v_n)$ פורשת. אז לכל $j in [m]$ מתקיים כי $u_j in V = Span(v_1, ..., v_n)$. אז לפי @central-theorem, $(u_1, ..., u_m)$ ת"ל - סתירה (עם כך ש - $(u_1, ..., u_m)$ בסיס).
 ]
 #lemma[
     יהי $V$ מ"ו מעל $F$, ותהי $(v_1, ..., v_n)$ סדרה פורסת של וקטורים מ - $V$, כך ש - $v_n in Span(v_1, ..., v_(n-1))$. אז הסדרה $(v_1, ..., v_(n-1))$ גם כן פורשת.
-] &lt;lemma-1910&gt;
+] <lemma-1910>
 #proof[
     נסמן $U = Span(v_1, ..., v_n)$. אז $U$ הוא תת-מרחב, $v_1, ..., v_(n-1), v_n in U$. לכן $V = Span(v_1, ..., v_n) subset.eq  U$. מכאן $V = U$.  
 ]
@@ -1429,7 +1429,7 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
 #lemma[
     יהי $V$ מ"ו מעל $F$, ו -
     $(v_1, ..., v_n) $ סדרה בת"ל של וקטורים מ - $V$, ו - $v_(n+1) in V$ כך ש - $v_(n+1) cancel(in) Span(v_1, ..., v_n)$. אז $(v_1, ..., v_n, v_(n+1))$ גם בת"ל.
-] &lt;lemma1-2610&gt;
+] <lemma1-2610>
 #proof[
     נניח בשלילה כי הסדרה $(v_1, ..., v_n, v_(n+1))$ ת"ל. אז קיים $i in [n+1]$ כך ש - $v_i in Span(v_i, ..., v_(i-1))$.
 
@@ -1463,7 +1463,7 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
 // TODO: Fix quotation marks for hebrew acronyms
 #proposition[
     יהי $V$ מ"ו נ"ס מעל $F$, ויהי $U$ תת-מרחב של $V$. תהי $(v_1, ..., v_n)$ סדרה בת"ל של וקטורים מ - $U$. אז קיימים $v_(n+1), ..., v_m in U$ כך ש - $(v_1, ..., v_n, ..., v_m)$ מהווה בסיס של $U$.
-] &lt;prop2-2610&gt;
+] <prop2-2610>
 #proof[
     אם
     $ Span(v_1, ..., v_n) = U $
@@ -1539,7 +1539,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
   #theorem[
     לכל שתי תת-קבוצות $S_1, S_2 subset.eq V$:
     $ Span(S_1) + Span(S_2) = Span(S_1 union S_2). $
-  ] &lt;span-sum-eq-union&gt;
+  ] <span-sum-eq-union>
   #proof[
     *($subset.eq$):* יהי $v in Span(S_1) + Span(S_2)$. אז $v = v_1 + v_2$ עם $v_1 in Span(S_1)$ ו - $v_2 in Span(S_2)$. מאחר ש - $S_1, S_2 subset.eq S_1 union S_2$, ממונוטוניות הפרוש מתקיים $v_1, v_2 in Span(S_1 union S_2)$. כיוון ש - $Span(S_1 union S_2)$ תת-מרחב, $v = v_1 + v_2 in Span(S_1 union S_2)$.
 
@@ -1556,7 +1556,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
   #theorem[משפט המימדים 1][
     יהיו $U, W$ תתי-מרחבים נוצרים סופית של מ"ו $V$. אזי $U + W$ ו - $U inter W$ נ"ס, ומתקיים:
     $ dim(U + W) = dim U + dim W - dim(U inter W). $
-  ] &lt;dim-thm-1&gt;
+  ] <dim-thm-1>
   #proof[
     החיתוך $U inter W$ הוא תת-מרחב של $U$ (שהוא נ"ס), ולכן $U inter W$ נ"ס. נסמן $k = dim(U inter W)$, $m = dim U$, $n = dim W$.
     יהי $(v_1, doh, v_k)$ בסיס של $U inter W$ (אם $k = 0$, נבחר סדרה ריקה).
@@ -1688,7 +1688,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     תהי $T: V -> W$ ה"ל.
     + $T$ *על* אמ"ם $img(T) = W$.
     + $T$ *חח"ע* אמ"ם $ker(T) = {0_V}$.
-  ] &lt;inj-surj-criteria&gt;
+  ] <inj-surj-criteria>
   #proof[
     סעיף (1) נכון לכל פונקציה. לסעיף (2):
     - *$arrow.double.r$:* נניח ש - $T$ חח"ע. אם $v in ker(T)$, אז $T(v) = 0_W = T(0_V)$, ומחח"ע נובע $v = 0_V$. לכן $ker(T) = {0_V}$.
@@ -1701,11 +1701,11 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 
       *($subset.eq$):* יהי $w in img(T)$, כך ש - $w = T(v)$ עבור $v in V = Span(S)$. נכתוב $v = sum_(i=1)^k c_i s_i$ עם $s_i in S, c_i in F$. אז $w = T(v) = sum_(i=1)^k c_i T(s_i) in Span(T(S))$.
     ]
-  ] &lt;im-span-prop&gt;
+  ] <im-span-prop>
   #theorem[משפט המימדים 2 (דרגה-גרעין)][
     תהי $T: V -> W$ ה"ל, ונניח ש - $V$ נ"ס. אזי גם $ker(T)$ וגם $img(T)$ נ"ס, ומתקיים:
     $ dim V = dim(ker T) + dim(img T). $
-  ] &lt;dim-thm-2&gt;
+  ] <dim-thm-2>
   #proof[
     $ker(T)$ תת-מרחב של $V$ (נ"ס), ולכן נ"ס. נסמן $k = dim(ker T)$ ו - $n = dim V$. יהי $(v_1, doh, v_k)$ בסיס של $ker(T)$ (ריקה אם $k = 0$), ונרחיב אותו לבסיס של $V$:
     $ cal(B) = (v_1, doh, v_k, u_1, doh, u_(n-k)). $
@@ -1728,7 +1728,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     + $T$ חח"ע,
     + $T$ על,
     + $dim V = dim W$.
-  ] &lt;two-of-three-maps&gt;
+  ] <two-of-three-maps>
   #proof[
     - $(1)+(2) => (3)$: נובע מיידית מהמסקנה הקודמת.
     - $(1)+(3) => (2)$: מ - (1), $dim(ker T) = 0$, ולכן מ - @dim-thm-2 ומ - (3): $dim(img T) = dim V = dim W$. כיוון ש - $img(T)$ תת-מרחב של $W$, נקבל $img(T) = W$, כלומר $T$ על.
@@ -1831,7 +1831,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 #theorem[
     יהיו $V,W$ מ"ו מעל $F$, יהי $(v_1,...,v_n)$ בסיס של $V$, ותהי $(w_1, ..., w_n)$ סדרה של וקטורים מ - $W$. אז קיימת ה"ל $T: V -> W$ יחידה כך ש:
     $ T(v_i) = w_i, quad quad forall i in [n] $
-] &lt;thm-transformations-basis&gt;
+] <thm-transformations-basis>
 #proof[
     *קיום:*
 
@@ -1870,7 +1870,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 ]
 #proposition[
     יהיו $V,W$ מ"ו נ"ס מעל $F$, $cal(B), cal(C)$ בסיסים של $V, W$ בהתאמה. $T, T' : V -> W$ ה"ל כך ש - $[T]_cal(C) ^cal(B) = [T']_cal(C) ^cal(B)$. אז $T = T'$. 
-] &lt;rep-mat-unique&gt;
+] <rep-mat-unique>
 #proof[
     נסמן $cal(B) = (v_1, ..., v_n)$. מאחר ש - $[T]_cal(C) ^cal(B) = [T']_cal(C) ^cal(B)$.
 ]
@@ -1978,7 +1978,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
   #theorem[
     עבור $B in M_(k times m)(F)$ ו - $A in M_(m times n)(F)$, מתקיים:
     $ T_(B A) = T_B compose T_A. $
-  ] &lt;matrix-mult-comp&gt;
+  ] <matrix-mult-comp>
   #proof[
     נסמן $D = B A$. לכל $i in [n]$:
     $ T_D (e_i) = D e_i = B C_i = B (A e_i) = T_B (T_A (e_i)) = (T_B compose T_A)(e_i). $
@@ -1991,7 +1991,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
   #theorem[המטריצה המייצגת של הרכבה][
     יהיו $U, V, W$ מ"ו נ"ס עם בסיסים $cal(B), cal(C), cal(D)$ בהתאמה, ויהיו $S: U -> V$ ו - $T: V -> W$ ה"ל. אזי:
     $ [T compose S]_cal(D)^cal(B) = [T]_cal(D)^cal(C) dot [S]_cal(C)^cal(B). $
-  ] &lt;rep-mat-comp&gt;
+  ] <rep-mat-comp>
   #proof[
     נסמן $cal(B) = (u_1, doh, u_n)$. העמודה ה - $j$ של אגף שמאל היא $[(T compose S)(u_j)]_cal(D) = [T(S(u_j))]_cal(D)$.
     לפי הגדרת כפל מטריצות, העמודה ה - $j$ של אגף ימין היא $[T]_cal(D)^cal(C) [S(u_j)]_cal(C)$, שלפי משפט הכפל במטריצה מייצגת שווה בדיוק ל - $[T(S(u_j))]_cal(D)$. לכן כל העמודות שוות.
@@ -2056,7 +2056,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     + עמודות $A$ בת"ל ב - $F^n$.
     + עמודות $A$ פורשות את $F^n$.
     + עמודות $A$ הן בסיס של $F^n$.
-  ] &lt;invertible-equiv&gt;
+  ] <invertible-equiv>
   #proof[
     נתבונן ב - $T_A : F^n -> F^n$, שמימד תחומה וטווחה שווים ($n$) והמטריצה המייצגת שלה לפי $cal(E)$ היא $A$.
     - $(1) <=> T_A$ איזומורפיזם $<=> T_A$ חח"ע ועל $<=> (2)$.
@@ -2093,7 +2093,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
   #lemma[
     לכל פש"א $epsilon$ ולכל מטריצה $A in M_(m times n)(F)$:
     $ epsilon(A) = epsilon(I_m) dot A. $
-  ] &lt;elem-lemma&gt;
+  ] <elem-lemma>
   #proof[
     נסמן ב - $C_1, doh, C_n in F^m$ את עמודות $A$. העמודה ה - $j$ של $epsilon(A)$ היא $epsilon(C_j) = T_epsilon (C_j)$, והעמודה ה - $j$ של $epsilon(I_m) A$ היא $epsilon(I_m) C_j = T_epsilon (C_j)$. לכן המטריצות שוות.
   ]
