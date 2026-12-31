@@ -1022,8 +1022,6 @@
   })
 ]
 
-#todo[*להשלים את הסוף של השיעור הזה*.]
-
 #ai[
   #definition[מעלה של פולינום][
     יהי $f(x) = a_0 + a_1 x + doh + a_n x^n in F[x]$ פולינום שונה מאפס, כך ש - $a_n != 0$. *המעלה* של $f$ מוגדרת להיות $deg(f) = n$ (החזקה הגבוהה ביותר של $x$ שהמקדם שלה שונה מאפס). לפולינום האפס מקובל לקבוע $deg(0) = -infinity$.
@@ -1125,8 +1123,28 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
 ] <span-property-2>
 #informal[
     אם נסתכל על הפרוש כעל קבוצת נקודות, הוא פשוט המרחב הרב-ממדי שנוצר מכל הווקטורים בתת-המרחב ההווקטורי.
-    #todo[
-        ליצור תמונה.
+    #ai(title: "איור (AI)")[
+    #align(center, box({
+      set text(dir: ltr)
+      cetz.canvas(length: 0.85cm, {
+        import cetz.draw: *
+        // Plane / shaded subspace spanned by v1, v2
+        line((-2.2, -1.0), (2.4, -1.0), (3.1, 1.3), (-1.5, 1.3), close: true,
+          fill: rgb("#efeaf7"), stroke: (paint: rgb("#6b4c9a"), thickness: 0.6pt, dash: "dashed"))
+        // Origin
+        circle((0, 0), radius: 0.08, fill: black)
+        content((0, -0.35), [$0_V$])
+        // Basis/spanning vectors
+        line((0, 0), (1.8, 0.1), mark: (end: ">"), stroke: 1.4pt + rgb("#2a6f97"))
+        content((1.95, -0.2), [$v_1$])
+        line((0, 0), (0.8, 1.0), mark: (end: ">"), stroke: 1.4pt + rgb("#b5485d"))
+        content((0.5, 1.15), [$v_2$])
+        // Linear combination example
+        line((0, 0), (2.2, 0.65), mark: (end: ">"), stroke: 1.1pt + rgb("#6b4c9a"))
+        content((2.15, 0.95), [$c_1 v_1 + c_2 v_2$])
+        content((-1.1, 0.95), [$Span(v_1, v_2)$])
+      })
+    }))
     ]
 ]
 #property[
@@ -1162,9 +1180,27 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
 #env-list(title: "דוגמאות", numbered: true, 
     example[
     יהי $V$ מ"ו מעל $F$, $v in V$. אז $"Span"(v) = {a v whe a in F}$.
-    #todo[
-        ליצור תמונה. אלו בעצם כל הווקטורים שתלויים ליניארית בווקטור.
-    ]    
+    #ai(title: "איור (AI)")[
+        #align(center, box({
+          set text(dir: ltr)
+          cetz.canvas(length: 0.85cm, {
+            import cetz.draw: *
+            // Axes
+            line((-2.5, 0), (2.8, 0), mark: (end: ">"), stroke: 0.5pt + gray)
+            line((0, -1.6), (0, 2.0), mark: (end: ">"), stroke: 0.5pt + gray)
+            // Line Span(v)
+            line((-2.2, -1.1), (2.6, 1.3), mark: (start: ">", end: ">"), stroke: 1.2pt + rgb("#6b4c9a"))
+            // Vector v
+            line((0, 0), (1.4, 0.7), mark: (end: ">"), stroke: 1.6pt + rgb("#2a6f97"))
+            content((1.4, 0.35), [$v$])
+            // Vector -v
+            line((0, 0), (-1.4, -0.7), mark: (end: ">"), stroke: 1.1pt + rgb("#b5485d"))
+            content((-1.3, -0.35), [$-v$])
+            content((2.0, 1.45), [$Span(v) = {a v whe a in FF}$])
+          })
+        }))
+        #informal[כל הווקטורים על הישר שעובר בראשית וב - $v$ הם תלויים ליניארית ב - $v$.]
+        ]
     ],
     example[
         יהי $V = F^n$. אז:
@@ -1305,10 +1341,6 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
 #property[
     יהי $V$ מ"ו מעל $F$, $cal(B)$ בסיס של $V$, $cal(C)$ סדרה שמתקבלת מ - $cal(B)$ ע"י שינוי סדר הוקטורים. אז $cal(C)$ גם בסיס, ולכל $v in V$ ה - #nv $[v]_cal(C)$ מתקבלת מ - $[v]_cal(B)$ ע"י שינוי סדר הקואורדינטות (למעשה, התמורה פה היא אותה תמורה שביצענו כדי לקבל את $cal(C)$ מלכתחילה).
 ]
-#todo[
-    לכתוב את השארית של השיעור הזה.
-]
-
 #ai[
   #example[
     יהיו $V = RR^2$ והבסיס $cal(B) = (vec(1, 2), vec(0, 1))$. לכל $v = vec(a, b) in RR^2$, נחפש $c_1, c_2 in RR$ כך ש -
@@ -1386,7 +1418,13 @@ $ "Span" S = { c_1 v_1 + doh + c_n v_n whe  n in NN, c_1, doh, c_n in F, v_1, do
     
     #example[
         נסתכל על המרחב הווקטורי $M_(m times n)(F)$. עבור $j in [n]$, $i in [m]$. נגדיר:
-        $ E_(i,j) = mat(#[todo-viz]) in M_(m times n)(F) $
+        $ E_(i,j) = mat(
+          0, doh, 0, doh, 0;
+          dov, , dov, , dov;
+          0, doh, hl(1), doh, 0;
+          dov, , dov, , dov;
+          0, doh, 0, doh, 0;
+        ) in M_(m times n)(F) quad ("כאשר " (E_(i,j))_(k,l) = cases(1 & "אם " (k,l) = (i,j), 0 & "אחרת")) $
         
         אז
         $(E_(1,1), ..., E_(1,n), E_(2,1), ..., E_(2,n), ..., E_(m,1), ..., E_(m,n))$
@@ -1508,8 +1546,27 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 ]
 #informal[
     אם נדמיין את המרחב הוקטורי כמרחב דו-ממדי, ותת-מרחב כישר שעובר בראשית, אז ישריה תראה כמו הזזה של הדבר הזה.
-    #todo[
-        להוסיף ציור.
+    #ai(title: "איור (AI)")[
+    #align(center, box({
+      set text(dir: ltr)
+      cetz.canvas(length: 0.85cm, {
+        import cetz.draw: *
+        // Axes
+        line((-2.5, 0), (3.0, 0), mark: (end: ">"), stroke: 0.5pt + gray)
+        line((0, -1.5), (0, 2.4), mark: (end: ">"), stroke: 0.5pt + gray)
+        // Subspace U through origin
+        line((-2.2, -0.88), (2.5, 1.0), mark: (start: ">", end: ">"), stroke: 1.4pt + rgb("#2a6f97"))
+        content((2.6, 0.72), [$U$])
+        // Shifted coset {v} + U
+        line((-2.2, 0.32), (2.5, 2.2), mark: (start: ">", end: ">"), stroke: 1.4pt + rgb("#6b4c9a"))
+        content((2.3, 2.48), [${v} + U$])
+        // Shift vector v
+        line((0, 0), (0.5, 1.4), mark: (end: ">"), stroke: 1.4pt + rgb("#b5485d"))
+        content((0.8, 0.65), [$v$])
+        circle((0.5, 1.4), radius: 0.08, fill: rgb("#b5485d"))
+        circle((0, 0), radius: 0.07, fill: black)
+      })
+    }))
     ]
 ]
 #proposition[
@@ -1525,10 +1582,6 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     $ A(w-v) = A w -A v = b-b = vz $
     ולכן $w-v$ הוא פתרון של מערכת המשוואות ההומוגנית, לכן $w-v in U$. מכאן $w = v + (w - v) in {v} + U$.
 ]
-#todo[
-    להשלים את החצי הראשון של השיעור (תאריך: 11.2.26).
-]
-
 #ai[
   #example(title: "דוגמת נגד: " + $Span(S_1) + Span(S_2) != Span(S_1 + S_2)$)[
     ב - $RR^2$, נבחר $S_1 = {vec(1, 0)}$ ו - $S_2 = {vec(0, 1)}$. אז $S_1 + S_2 = {vec(1, 1)}$, ולכן $Span(S_1 + S_2) = Span(vec(1, 1))$ (ישר אחד). לעומת זאת, $Span(S_1) + Span(S_2) = RR^2$ (המישור כולו).
@@ -1613,9 +1666,6 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     בנוסף, $(w_1, ..., w_n)$ בת"ל, ולכן היא בסיס של $W$. מכאן:
     $ dim(U + W) = dim(V) = k + n = dim(U) + dim(V) $. לכן לפי הטענה הקודמת, $U$ ו - $W$ נמצאים בסכום ישר.
 ]
-#todo[
-    Make this a clickable reference. Also the table of contents clickable while I'm at it.
-]
 = העתקות ליניאריות
 #definition[
     יהיו $V,W$ מ"ו מעל שדה $F$.
@@ -1646,10 +1696,6 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     ]
   ]
 #env-list(title: "תכונות", numbered: true)[]
-#todo[
-    לסכם את השיעור הזה (12.11.26).
-]
-
 #ai[
   #informal[
     חלק זה מסכם את המשך הקלטה 15 ואת הקלטה 16 (תכונות ה"ל, תמונה וגרעין, חח"ע ועל, משפט המימדים 2, משפט 2 מתוך 3, הרכבה ואיזומורפיזם). ההרצאה שאחריו (טענות 0.4–0.7 ו - @thm-transformations-basis בהמשך הפרק) אינה נמצאת בתמלילי ההקלטות אך כבר מופיעה ב - PDF.
@@ -1874,10 +1920,6 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 #proof[
     נסמן $cal(B) = (v_1, ..., v_n)$. מאחר ש - $[T]_cal(C) ^cal(B) = [T']_cal(C) ^cal(B)$.
 ]
-#todo[
-    לגמור את ההוכחה הזו.
-]
-
 #ai[
   #proof[
     *(השלמת ההוכחה)* נסמן $cal(B) = (v_1, doh, v_n)$. מאחר ש - $[T]_cal(C)^cal(B) = [T']_cal(C)^cal(B)$, העמודות של שתי המטריצות שוות, כלומר לכל $i in [n]$:
@@ -1927,10 +1969,6 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
       )
     }))
 ]
-#todo[
-    לגמור את הדיאגרמה והחומר שאחריה.
-]
-
 #ai[
   #informal[
     מכאן ואילך (המשך סעיף 3.1 וסעיפים 3.2–3.5) משלים את החומר שאחרי סעיף 3.1 ב - PDF על בסיס הקלטות 19 (חלק ב'), 21, 22 ו - 24. (הקלטה 23 היא קטע אודיו פגום/לא קשור ואינה כלולה.)
@@ -2150,36 +2188,155 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 
 === דרגה של ה"ל
 
-#todo[
-    להשלים את השיעור הזה
+#ai[
+  #informal[
+    חלק זה מסכם את ההרצאה על שחלוף מטריצות, מטריצות סימטריות, ודרגה של העתקה ליניארית ומטריצה (מתוך התמליל `GenerateSRT-5.ashx.txt`). הקלטות התרגול (`GenerateSRT-4.ashx.txt`) וסדנת הרגלי הלמידה (`GenerateSRT-6.ashx.txt`) לא נכללו מאחר שהסיכום מוקדש להרצאות בלבד.
+  ]
+
+  ==== שחלוף מטריצות ומטריצות סימטריות
+  #definition[שחלוף של מטריצה][
+    תהי $A = (a_(i,j)) in M_(m times n)(FF)$. *המטריצה המשוחלפת* של $A$, המסומנת $A^t in M_(n times m)(FF)$, מוגדרת ע"י החלפת שורות בעמודות:
+    $ (A^t)_(i,j) = a_(j,i) quad forall i in [n], space j in [m]. $
+  ]
+
+  #property[
+    לכל $A in M_(m times n)(FF)$ מתקיים $(A^t)^t = A$.
+    #proof[
+      המטריצות $(A^t)^t$ ו - $A$ שתיהן מסדר $m times n$, ולכל $i in [m], j in [n]$:
+      $ ((A^t)^t)_(i,j) = (A^t)_(j,i) = a_(i,j). $
+    ]
+  ]
+
+  #proposition[שחלוף של מכפלת מטריצות][
+    תהיינה $B in M_(l times m)(FF)$ ו - $A in M_(m times n)(FF)$. אזי:
+    $ (B A)^t = A^t B^t. $
+  ] <transpose-prod>
+  #proof[
+    ראשית נבדוק גדלים: $B A in M_(l times n)(FF)$ ולכן $(B A)^t in M_(n times l)(FF)$. מצד שני $A^t in M_(n times m)(FF)$ ו - $B^t in M_(m times l)(FF)$, ולכן גם $A^t B^t in M_(n times l)(FF)$.
+    כעת, לכל $i in [n]$ ו - $j in [l]$ מתקיים:
+    $ ((B A)^t)_(i,j) = (B A)_(j,i) = sum_(k=1)^m B_(j,k) A_(k,i) = sum_(k=1)^m A_(k,i) B_(j,k) = sum_(k=1)^m (A^t)_(i,k) (B^t)_(k,j) = (A^t B^t)_(i,j). $
+    מכיוון שכל הכניסות שוות, $(B A)^t = A^t B^t$.
+  ]
+
+  #corollary[שורות של מכפלת מטריצות][
+    תהיינה $B in M_(l times m)(FF)$ ו - $A in M_(m times n)(FF)$. לכל $i in [l]$, נסמן ב - $R_i in M_(1 times m)(FF)$ את השורה ה - $i$ של $B$. אזי השורה ה - $i$ של $B A$ היא $R_i A$. בפרט, אם $R_i$ שורת אפסים אז גם השורה ה - $i$ של $B A$ היא שורת אפסים.
+    #proof[
+      השורה ה - $i$ של $B A$ (כמטריצת $1 times n$) שווה לשחלוף של העמודה ה - $i$ של $(B A)^t = A^t B^t$. העמודה ה - $i$ של $A^t B^t$ היא $A^t C_i$, כאשר $C_i = R_i^t$ היא העמודה ה - $i$ של $B^t$. לכן:
+      $ (A^t R_i^t)^t = (R_i^t)^t (A^t)^t = R_i A. $
+    ]
+  ]
+
+  #proposition[שחלוף של מטריצה הפיכה][
+    תהי $A in M_(n times n)(FF)$ מטריצה הפיכה עם הפוכה $B = A^(-1)$. אזי $A^t$ הפיכה ומתקיים:
+    $ (A^t)^(-1) = (A^(-1))^t = B^t. $
+  ] <transpose-inv>
+  #proof[
+    לפי @transpose-prod:
+    $ A^t B^t = (B A)^t = I_n^t = I_n, quad B^t A^t = (A B)^t = I_n^t = I_n. $
+    לכן $B^t$ היא ההופכית של $A^t$.
+  ]
+
+  #definition[מטריצה סימטרית][
+    מטריצה ריבועית $A in M_(n times n)(FF)$ נקראת *סימטרית* אם $A^t = A$.
+  ]
+
+  #proposition[הופכית של מטריצה סימטרית][
+    אם $A in M_(n times n)(FF)$ סימטרית והפיכה, אז גם $A^(-1)$ סימטרית.
+    #proof[
+      נסמן $B = A^(-1)$. לפי @transpose-inv, $(A^t)^(-1) = B^t$. מאחר ש - $A$ סימטרית ($A^t = A$), נקבל:
+      $ B^t = (A^t)^(-1) = A^(-1) = B. $
+      לכן $B = A^(-1)$ סימטרית.
+    ]
+  ]
+
+  #example(title: "מכפלת מטריצות סימטריות אינה בהכרח סימטרית")[
+    המטריצות $A = mat(1, 0; 0, 2)$ ו - $B = mat(0, 1; 1, 0)$ שתיהן סימטריות, אולם:
+    $ A B = mat(0, 1; 2, 0), $
+    שאינה סימטרית (כי $(A B)_(1,2) = 1 != 2 = (A B)_(2,1)$).
+  ]
+
+  ==== תמונה, גרעין ודרגה של הרכבה
+  #lemma[תמונה וגרעין של הרכבה][
+    יהיו $U, V, W$ מ"ו מעל $FF$ (לא בהכרח נ"ס), ותהיינה $S: U -> V$ ו - $T: V -> W$ העתקות ליניאריות. אזי:
+    + $img(T compose S) subset.eq img(T)$.
+    + אם $S$ על, אז $img(T compose S) = img(T)$.
+    + $ker(S) subset.eq ker(T compose S)$.
+    + אם $T$ חח"ע, אז $ker(T compose S) = ker(S)$.
+  ] <img-ker-comp>
+  #proof[
+    + יהי $w in img(T compose S)$. קיים $u in U$ כך ש - $w = T(S(u))$. נסמן $v = S(u) in V$, ואז $w = T(v) in img(T)$.
+    + ההכלה $img(T compose S) subset.eq img(T)$ נתונה מסעיף 1. בכיוון ההפוך, יהי $w in img(T)$; קיים $v in V$ כך ש - $w = T(v)$. מאחר ש - $S$ על, קיים $u in U$ כך ש - $S(u) = v$, ולכן $w = T(S(u)) in img(T compose S)$.
+    + יהי $u in ker(S)$, כלומר $S(u) = 0_V$. אז $(T compose S)(u) = T(S(u)) = T(0_V) = 0_W$, ולכן $u in ker(T compose S)$.
+    + ההכלה $ker(S) subset.eq ker(T compose S)$ נתונה מסעיף 3. בכיוון ההפוך, יהי $u in ker(T compose S)$, כלומר $T(S(u)) = 0_W = T(0_V)$. מאחר ש - $T$ חח"ע, נובע ש - $S(u) = 0_V$, ולכן $u in ker(S)$.
+  ]
+
+  #definition[דרגה של העתקה ליניארית][
+    יהיו $V, W$ מ"ו נ"ס מעל $FF$ ותהי $T: V -> W$ ה"ל. *הדרגה* של $T$ מוגדרת ע"י:
+    $ rk(T) = dim(img(T)). $
+  ]
+
+  #proposition[דרגה של הרכבה][
+    יהיו $U, V, W$ מ"ו נ"ס מעל $FF$, ותהיינה $S: U -> V$ ו - $T: V -> W$ ה"ל. אזי:
+    + $rk(T compose S) <= rk(T)$.
+    + אם $S$ על, אז $rk(T compose S) = rk(T)$.
+    + $rk(T compose S) <= rk(S)$.
+    + אם $T$ חח"ע, אז $rk(T compose S) = rk(S)$.
+  ] <rk-comp>
+  #proof[
+    + לפי @img-ker-comp (1), $img(T compose S) subset.eq img(T)$, ולכן $rk(T compose S) = dim(img(T compose S)) <= dim(img(T)) = rk(T)$.
+    + לפי @img-ker-comp (2), אם $S$ על אז $img(T compose S) = img(T)$, ולכן $rk(T compose S) = rk(T)$.
+    + לפי @img-ker-comp (3), $ker(S) subset.eq ker(T compose S)$, ולכן $dim(ker(S)) <= dim(ker(T compose S))$. ממשפט המימדים השני (@dim-thm-2) המופעל על $S$ ועל $T compose S$ (ששניהם בעלי אותו תחום $U$):
+      $ rk(T compose S) = dim(U) - dim(ker(T compose S)) <= dim(U) - dim(ker(S)) = rk(S). $
+    + לפי @img-ker-comp (4), אם $T$ חח"ע אז $ker(T compose S) = ker(S)$, ולכן אי-השוויון בהוכחת סעיף 3 הופך לשוויון: $rk(T compose S) = rk(S)$.
+  ]
+
+  #corollary[
+    בהנחות @rk-comp מתקיים $rk(T compose S) <= min(rk(T), rk(S))$.
+  ]
+
+  #corollary[שמירות דרגה בהרכבה עם איזומורפיזמים][
+    יהיו $U, V, W, X$ מ"ו נ"ס מעל $FF$, תהי $T: V -> W$ ה"ל, ויהיו $S: U -> V$ ו - $Y: W -> X$ איזומורפיזמים. אזי:
+    $ rk(Y compose T compose S) = rk(T). $
+    #proof[
+      מאחר ש - $Y$ חח"ע, לפי @rk-comp (4) מתקיים $rk(Y compose (T compose S)) = rk(T compose S)$. מאחר ש - $S$ על, לפי @rk-comp (2) מתקיים $rk(T compose S) = rk(T)$.
+    ]
+  ] <rk-iso-inv>
+
+  ==== דרגה של מטריצה
+  #definition[דרגה של מטריצה][
+    תהי $A in M_(m times n)(FF)$ עם עמודות $C_1, doh, C_n in FF^m$. *הדרגה* של $A$ מוגדרת ע"י:
+    $ rk(A) = dim(Span(C_1, doh, C_n)). $
+  ]
+
+  #proposition[
+    לכל $A in M_(m times n)(FF)$ מתקיים $rk(T_A) = rk(A)$.
+    #proof[
+      נסמן את עמודות $A$ ב - $C_1, doh, C_n in FF^m$. לכל $j in [n]$ מתקיים $T_A (e_j) = A e_j = C_j$. מאחר ש - $(e_1, doh, e_n)$ בסיס של $FF^n$, לפי @im-span-prop:
+      $ img(T_A) = Span(T_A (e_1), doh, T_A (e_n)) = Span(C_1, doh, C_n). $
+      ולכן $rk(T_A) = dim(img(T_A)) = dim(Span(C_1, doh, C_n)) = rk(A)$.
+    ]
+  ] <rk-ta-eq-rk-a>
+
+  #proposition[דרגה של ה"ל ושל מטריצה מייצגת][
+    יהיו $V, W$ מ"ו נ"ס מעל $FF$ עם בסיסים $cal(B), cal(C)$ בהתאמה, ותהי $T: V -> W$ ה"ל. אזי:
+    $ rk(T) = rk([T]_cal(C)^cal(B)). $
+    #proof[
+      נסמן $A = [T]_cal(C)^cal(B)$. מהדיאגרמה הקומוטטיבית, $T = tau_cal(C) compose T_A compose omega_cal(B)$. מאחר ש - $omega_cal(B)$ ו - $tau_cal(C)$ איזומורפיזמים, לפי @rk-iso-inv ו - @rk-ta-eq-rk-a:
+      $ rk(T) = rk(tau_cal(C) compose T_A compose omega_cal(B)) = rk(T_A) = rk(A). $
+    ]
+  ]
+
+  #proposition[שמירות דרגה בהכפלה במטריצות הפיכות][
+    תהיינה $A in M_(m times m)(FF)$, $B in M_(l times m)(FF)$ ו - $C in M_(l times l)(FF)$ כך ש - $A$ ו - $C$ הפיכות. אזי:
+    $ rk(C B A) = rk(B). $
+    #proof[
+      לפי @rk-ta-eq-rk-a ו - @matrix-mult-comp:
+      $ rk(C B A) = rk(T_(C B A)) = rk(T_C compose T_B compose T_A). $
+      מאחר ש - $A, C$ הפיכות, $T_A$ ו - $T_C$ איזומורפיזמים, ולכן לפי @rk-iso-inv מתקיים $rk(T_C compose T_B compose T_A) = rk(T_B) = rk(B)$.
+    ]
+  ]
 ]
-#informal[
-    תזכורת לשיעור הקודם, כלומר *חלק* מהטענות שהיו בו. ללא הוכחות, ולא בהכרח רשימה כוללת.
 
-
-
-
-    #definition[
-        תהי $A = mat(a_(1,1), ..., a_(1,n); dov, ,dov; a_(m,1), ..., a_(m,n))$. אז השחלוף של $A$ הוא $A^t = mat(a_(1,1), ..., a_(m_1);dov,,dov;a_(1,n), ..., a_(m,n))$.
-    ]
-    #proposition[
-        תהיינה $A in M_(m times n) (FF)$, $B in M_(l times m) (FF)$. אז $(A B)^t = A^t B^t$. 
-    ]
-    #proposition[
-        תהי $A in  M_(m times m) (FF)$ הפיכה. אז $A^t $ הפיכה.
-    ]
-    #definition[
-        יהיו $V,W$ מ"ו נ"ס מעל $FF$, תהי $T: V -> W$ ה"ל. הדרגה של $T$ היא $rk(T) = dim(Im(T))$.
-    ]
-    #definition[
-        תהי $A in M_(m times n) (FF)$. לכל $j in [n]$ נסמן ב - $C_j in FF^m$ את העמודה ה - $j$ של $A$. אז הדרגה של $A$ היא $rk(A) = dim(Span(C_1, ..., C_n))$.
-    ]
-    #proposition[
-        יהיו $V,W$ מ"ו נ"ס מעל $FF$, יהיו $cal(B), cal(C)$ בסיסים של $V, W$ בהתאמה. תהי $T: V -> W$ ה"ל. אז $rk(T) = rk([T]_cal(C) ^cal(B))$.
-    ]
-    #proposition[
-        תהיינה $A in M_(m times m) (FF)$, $B in M_(l times m) (FF)$, $c in M_(l times l) (FF)$ כך ש - $A , C$ הפיכות. אז $rk(C B A) = rk(B)$
-    ]]
 
     #proposition[
         תהיינה $A, B in M_(m times n) (FF)$ שקולות שורה. אז $rk(B) = rk(A)$ וגם $rk(B^t) = rk(A^t)$
@@ -2189,7 +2346,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     $ rk(B^t) = rk((P A)^t) = rk(A^t P^t) = rk(A^t) $
 ]
 #proposition[
-    תהי $R in M_(m times n) (FF)$ מדורגת-מצומצמת, בעלת $r$ איברים מובילים, המופיעים בעמודות $i_1 < i_2 < ... < i _r$. לכל $j in [n]$ נסמן ב - $C_j$ את העמודה ה - $j$ של $R$. אז $(e_1, ..., e_r) = (C_(i_1), ..., C_(i_r))$ מהווה בסיס של $Span(C_1, ..., C_n)$.
+    תהי $R in M_(m times n) (FF)$ מדורגת-מצומצמת, בעלת $r$ איברים מובילים, המופיעים בעמודות $i_1 < i_2 < ... < i_r$. לכל $j in [n]$ נסמן ב - $C_j$ את העמודה ה - $j$ של $R$. אז $(e_1, ..., e_r) = (C_(i_1), ..., C_(i_r))$ מהווה בסיס של $Span(C_1, ..., C_n)$.
 ]
 #proof[
     ברור כי $(e_1, ..., e_r)$ בת"ל וגם $Span(C_(i_1), ..., C_(i_r)) subset.eq Span(C_1, ..., C_n)$. ב - $(m-r)$ שורות התחתונות של $R$ אין איבר מוביל, ולכן הן שורות אפסים. לכל $j in [n]$ מתקיים כי $(m-r)$ הקואורדינטות האחרונות של $C_j$ הן אפסים. מכאן קיימים $a_1, ..., a_r in FF$ כך ש - $C_j = vec(a_1, dov, a_r, 0, dov, 0) = a_1 e_1 + ... + a_r e_r in Span(e_1, ..., e_r)$. לכן $Span(C_1, ..., C_n) subset.eq Span(e_1, ..., e_r) $.
@@ -2198,7 +2355,7 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
     בהנחות הטענה, $rk(R) = r$.
 ]
 #proposition[
-    תהי $R in M_(m times n)$ מדורגת-מצומצמת בעלת $r$ איברים מובילים המופיעים בעמודות $i_1<...<i_r$. לכל $j in [n]$ נסמן ב - $D_j$ את העמודה ה - $j$ של $R^t$. אז $(D_1, ..., D_r)$ בסיס של $Span(D_1, ..., D_m)$.
+    תהי $R in M_(m times n)(FF)$ מדורגת-מצומצמת בעלת $r$ איברים מובילים המופיעים בעמודות $i_1<...<i_r$. לכל $j in [m]$ נסמן ב - $D_j$ את העמודה ה - $j$ של $R^t$. אז $(D_1, ..., D_r)$ בסיס של $Span(D_1, ..., D_m)$.
 ]
 #proof[
     אנחנו יודעים ש - $(m-r)$ השורות האחרונות של $R$ הן שורות האפסים. לכן $D_(r+1) = ... = D_m = vec(0,dov,0)$. לכן $Span(D_1, ..., D_r) = Span(D_1, ..., D_m)$. נתבונן בסדרה $(D_r, ..., D_1)$. לכל $k in [r]$ מתקיים $D_k cancel(in) Span(D_r, ..., D_(k+1))$, כי הקואורדינטה ה - $i_k$ של $D_k$ היא $1$, והקואורדינטה ה - $i_k$ של $D_r, ..., D_(k+1)$ היא $0$. לכן $(D_r,  ..., D_1)$ בת"ל, ולכן גם $(D_1, ..., D_r)$ בת"ל.
@@ -2223,6 +2380,50 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 #informal[
     אם $cal(B) = (v_1, ..., v_n)$, אז לכל $j in [n]$ העמודה ה -$j$ של $[Id_V]_cal(C) ^cal(B)$ היא $[v_j]_cal(C) = [Id_V (v_j)]_cal(C)$. 
 ]
-#todo[
-    לסיים לסכם את השיעור הזה.
+#ai[
+  #informal[
+    חלק זה משלים את יתרת ההרצאה מתוך התמליל `GenerateSRT-7.ashx.txt` (תכונות מטריצת מעבר בסיס, הטענה ההפוכה ודוגמת הנגד לשקילות שורה של משוחלפות).
+  ]
+
+  #remark[*דוגמת נגד: שקילות שורה אינה נשמרת בשחלוף.*
+    אם $A, B in M_(m times n)(FF)$ שקולות שורה, מתקיים אמנם $rk(A^t) = rk(B^t)$, אך $A^t$ ו - $B^t$ *אינן* בהכרח שקולות שורה. לדוגמה:
+    $ A = mat(1, 1; 1, 1) tilde.op mat(1, 1; 0, 0) = B. $
+    לעומת זאת, המטריצות המשוחלפות הן:
+    $ A^t = mat(1, 1; 1, 1), quad B^t = mat(1, 0; 1, 0). $
+    העמודה השנייה של $B^t$ היא עמודת אפסים, ולכן לכל מטריצה $P in M_(2 times 2)(FF)$ העמודה השנייה של $P B^t$ נותרת אפסית ולא יכולה להשתוות לעמודה השנייה של $A^t$. לכן $A^t$ ו - $B^t$ אינן שקולות שורה.
+  ]
+
+  #property[תכונות מטריצת מעבר בסיס][
+    יהי $V$ מ"ו נ"ס מעל $FF$ מממד $n$, ויהיו $cal(B), cal(C), cal(D)$ בסיסים של $V$. אזי:
+    + *המרת קואורדינטות:* לכל $v in V$ מתקיים $[Id_V]_cal(C)^cal(B) [v]_cal(B) = [v]_cal(C)$.
+    + *מעבר לבסיס הסטנדרטי:* אם $V = FF^n$, $cal(B) = (v_1, doh, v_n)$ בסיס של $FF^n$ ו - $cal(E)$ הבסיס הסטנדרטי, אז העמודה ה - $j$ של $[Id_(FF^n)]_cal(E)^cal(B)$ היא $v_j$ (לכל $j in [n]$).
+    + *זהות:* $[Id_V]_cal(B)^cal(B) = I_n$.
+    + *הרכבת מעברים:* $[Id_V]_cal(D)^cal(B) = [Id_V]_cal(D)^cal(C) [Id_V]_cal(C)^cal(B)$.
+    + *הפיכות:* $[Id_V]_cal(C)^cal(B)$ ו - $[Id_V]_cal(B)^cal(C)$ הופכיות זו לזו, כלומר:
+      $ ([Id_V]_cal(C)^cal(B))^(-1) = [Id_V]_cal(B)^cal(C). $
+  ]
+  #proof[
+    + מהגדרת המטריצה המייצגת, $[Id_V]_cal(C)^cal(B) [v]_cal(B) = [Id_V (v)]_cal(C) = [v]_cal(C)$.
+    + לכל $v in FF^n$ מתקיים $[v]_cal(E) = v$. לכן העמודה ה - $j$ של $[Id_(FF^n)]_cal(E)^cal(B)$ היא $[Id_(FF^n)(v_j)]_cal(E) = [v_j]_cal(E) = v_j$.
+    + לכל $j in [n]$, העמודה ה - $j$ של $[Id_V]_cal(B)^cal(B)$ היא $[v_j]_cal(B) = e_j$, שהן בדיוק עמודות מטריצת היחידה $I_n$.
+    + מאחר ש - $Id_V = Id_V compose Id_V$, לפי @rep-mat-comp:
+      $ [Id_V]_cal(D)^cal(B) = [Id_V compose Id_V]_cal(D)^cal(B) = [Id_V]_cal(D)^cal(C) [Id_V]_cal(C)^cal(B). $
+    + בהצבת $cal(D) = cal(B)$ בסעיף 4 ובשימוש בסעיף 3 נקבל $[Id_V]_cal(B)^cal(C) [Id_V]_cal(C)^cal(B) = [Id_V]_cal(B)^cal(B) = I_n$, ובאופן סימטרי $[Id_V]_cal(C)^cal(B) [Id_V]_cal(B)^cal(C) = I_n$.
+  ]
+
+  #corollary[
+    כל מטריצת מעבר בסיס $[Id_V]_cal(C)^cal(B)$ היא הפיכה.
+  ]
+
+  #proposition[הטענה ההפוכה: כל מטריצה הפיכה היא מטריצת מעבר בסיס][
+    יהי $V$ מ"ו נ"ס מעל $FF$ מממד $n$, יהי $cal(C) = (w_1, doh, w_n)$ בסיס של $V$, ותהי $P in M_(n times n)(FF)$ מטריצה הפיכה. אזי קיים בסיס $cal(B) = (v_1, doh, v_n)$ של $V$ כך ש - $[Id_V]_cal(C)^cal(B) = P$.
+  ]
+  #proof[
+    לכל $j in [n]$, נסמן ב - $C_j in FF^n$ את העמודה ה - $j$ של $P$, ונגדיר $v_j = tau_cal(C)(C_j) in V$.
+    מאחר ש - $P$ הפיכה, סדרת עמודותיה $(C_1, doh, C_n)$ היא בת"ל (לפי הקריטריונים להפיכות ב - @invertible-equiv). מאחר ש - $tau_cal(C): FF^n -> V$ היא איזומורפיזם, הפעלתה על סדרה בת"ל מחזירה סדרה בת"ל, ולכן $cal(B) = (v_1, doh, v_n)$ בת"ל ב - $V$.
+    אורכה של הסדרה $cal(B)$ הוא $n = dim(V)$, ולכן לפי משפט 2 מתוך 3, $cal(B)$ הוא בסיס של $V$.
+    לבסוף, לכל $j in [n]$, העמודה ה - $j$ של $[Id_V]_cal(C)^cal(B)$ היא:
+    $ [v_j]_cal(C) = omega_cal(C)(v_j) = omega_cal(C)(tau_cal(C)(C_j)) = C_j, $
+    כלומר בדיוק העמודה ה - $j$ של $P$. מכאן $[Id_V]_cal(C)^cal(B) = P$.
+  ]
 ]
