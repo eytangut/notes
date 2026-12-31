@@ -7,6 +7,7 @@
 #let img = math.op("Im")
 #let ker = math.op("ker")
 #let Id = math.op("Id")
+#let rk = math.op("rk")
 #let cb = $cal(B)$
 
 #let ai(title: "השלמה (AI)", body) = block(
@@ -2149,3 +2150,79 @@ $ S_1 + S_2 = {v_1 + v_2 whe v_1 in S_1, v_2 in S_2} $
 
 === דרגה של ה"ל
 
+#todo[
+    להשלים את השיעור הזה
+]
+#informal[
+    תזכורת לשיעור הקודם, כלומר *חלק* מהטענות שהיו בו. ללא הוכחות, ולא בהכרח רשימה כוללת.
+
+
+
+
+    #definition[
+        תהי $A = mat(a_(1,1), ..., a_(1,n); dov, ,dov; a_(m,1), ..., a_(m,n))$. אז השחלוף של $A$ הוא $A^t = mat(a_(1,1), ..., a_(m_1);dov,,dov;a_(1,n), ..., a_(m,n))$.
+    ]
+    #proposition[
+        תהיינה $A in M_(m times n) (FF)$, $B in M_(l times m) (FF)$. אז $(A B)^t = A^t B^t$. 
+    ]
+    #proposition[
+        תהי $A in  M_(m times m) (FF)$ הפיכה. אז $A^t $ הפיכה.
+    ]
+    #definition[
+        יהיו $V,W$ מ"ו נ"ס מעל $FF$, תהי $T: V -> W$ ה"ל. הדרגה של $T$ היא $rk(T) = dim(Im(T))$.
+    ]
+    #definition[
+        תהי $A in M_(m times n) (FF)$. לכל $j in [n]$ נסמן ב - $C_j in FF^m$ את העמודה ה - $j$ של $A$. אז הדרגה של $A$ היא $rk(A) = dim(Span(C_1, ..., C_n))$.
+    ]
+    #proposition[
+        יהיו $V,W$ מ"ו נ"ס מעל $FF$, יהיו $cal(B), cal(C)$ בסיסים של $V, W$ בהתאמה. תהי $T: V -> W$ ה"ל. אז $rk(T) = rk([T]_cal(C) ^cal(B))$.
+    ]
+    #proposition[
+        תהיינה $A in M_(m times m) (FF)$, $B in M_(l times m) (FF)$, $c in M_(l times l) (FF)$ כך ש - $A , C$ הפיכות. אז $rk(C B A) = rk(B)$
+    ]]
+
+    #proposition[
+        תהיינה $A, B in M_(m times n) (FF)$ שקולות שורה. אז $rk(B) = rk(A)$ וגם $rk(B^t) = rk(A^t)$
+    ]
+#proof[
+    קיימת $P in M_(m times m) (FF)$ הפיכה כך ש - $B = P A$. אז לפי הטענה הקודמת $rk(B) = rk(P A) = rk(A)$. בנוסף $P^t$ הפיכה ולכן:
+    $ rk(B^t) = rk((P A)^t) = rk(A^t P^t) = rk(A^t) $
+]
+#proposition[
+    תהי $R in M_(m times n) (FF)$ מדורגת-מצומצמת, בעלת $r$ איברים מובילים, המופיעים בעמודות $i_1 < i_2 < ... < i _r$. לכל $j in [n]$ נסמן ב - $C_j$ את העמודה ה - $j$ של $R$. אז $(e_1, ..., e_r) = (C_(i_1), ..., C_(i_r))$ מהווה בסיס של $Span(C_1, ..., C_n)$.
+]
+#proof[
+    ברור כי $(e_1, ..., e_r)$ בת"ל וגם $Span(C_(i_1), ..., C_(i_r)) subset.eq Span(C_1, ..., C_n)$. ב - $(m-r)$ שורות התחתונות של $R$ אין איבר מוביל, ולכן הן שורות אפסים. לכל $j in [n]$ מתקיים כי $(m-r)$ הקואורדינטות האחרונות של $C_j$ הן אפסים. מכאן קיימים $a_1, ..., a_r in FF$ כך ש - $C_j = vec(a_1, dov, a_r, 0, dov, 0) = a_1 e_1 + ... + a_r e_r in Span(e_1, ..., e_r)$. לכן $Span(C_1, ..., C_n) subset.eq Span(e_1, ..., e_r) $.
+]
+#corollary[
+    בהנחות הטענה, $rk(R) = r$.
+]
+#proposition[
+    תהי $R in M_(m times n)$ מדורגת-מצומצמת בעלת $r$ איברים מובילים המופיעים בעמודות $i_1<...<i_r$. לכל $j in [n]$ נסמן ב - $D_j$ את העמודה ה - $j$ של $R^t$. אז $(D_1, ..., D_r)$ בסיס של $Span(D_1, ..., D_m)$.
+]
+#proof[
+    אנחנו יודעים ש - $(m-r)$ השורות האחרונות של $R$ הן שורות האפסים. לכן $D_(r+1) = ... = D_m = vec(0,dov,0)$. לכן $Span(D_1, ..., D_r) = Span(D_1, ..., D_m)$. נתבונן בסדרה $(D_r, ..., D_1)$. לכל $k in [r]$ מתקיים $D_k cancel(in) Span(D_r, ..., D_(k+1))$, כי הקואורדינטה ה - $i_k$ של $D_k$ היא $1$, והקואורדינטה ה - $i_k$ של $D_r, ..., D_(k+1)$ היא $0$. לכן $(D_r,  ..., D_1)$ בת"ל, ולכן גם $(D_1, ..., D_r)$ בת"ל.
+]
+#corollary[
+    בהנחות הטענה, $rk(R^t) = r$.   
+]
+#corollary[
+    בהנחות הטענה, $rk(R^t) = rk(R)$
+]
+== משפט הדרגה (משפט המימדים השלישי)
+#theorem[
+    תהי $A in M_(m times n) (FF)$. אז $rk(A^t) = rk(A)$.
+]
+#proof[
+    קיימת מטריצה מדורגת-מצומצמת $R in M_(m times n) (FF)$ אשר שקולת שורה ל - $A$. אז $rk(A^t) = rk(R^t) =rk(R) = rk(A)$.
+]
+== מטריצת מעבר בסיס
+#definition[
+    יהי $V$ מ"ו נ"ס מעל $F$. יהיו $cal(B), cal(C)$ בסיסים של $V$. אז המטריצה $[Id_V]_cal(C) ^cal(B)$ נקראת מטריצת מעבר בסיס מ - $cal(B)$ ל - $cal(C)$.
+]
+#informal[
+    אם $cal(B) = (v_1, ..., v_n)$, אז לכל $j in [n]$ העמודה ה -$j$ של $[Id_V]_cal(C) ^cal(B)$ היא $[v_j]_cal(C) = [Id_V (v_j)]_cal(C)$. 
+]
+#todo[
+    לסיים לסכם את השיעור הזה.
+]
